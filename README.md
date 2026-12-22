@@ -2,7 +2,7 @@
 
 > 朋友局娱乐版「智商测试」。20 道题，约 5 分钟，测出这次作答的脑力值、五维脑回路雷达和群聊脑型。
 >
-> 在线体验：[https://1pllxlike5.github.io/sbti/](https://1pllxlike5.github.io/sbti/)
+> 在线体验：[https://waitme804.github.io/sbti/](https://waitme804.github.io/sbti/)
 
 ![SBTI 首页预览](preview.png)
 
@@ -90,9 +90,9 @@ python -m http.server 8765 --bind 127.0.0.1
 
 ## 部署
 
-当前通过 GitHub Pages 发布：仓库 `1pllxlike5/sbti` 的 `main` 分支根目录。因为全是静态文件，推送后等待 Pages 构建完成即可访问：
+当前通过 GitHub Pages 发布：仓库 `waitme804/sbti` 的 `main` 分支根目录。因为全是静态文件，推送后等待 Pages 构建完成即可访问：
 
-<https://1pllxlike5.github.io/sbti/>
+<https://waitme804.github.io/sbti/>
 
 ## 说明
 
