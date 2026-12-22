@@ -1,0 +1,450 @@
+/* SBTI · 沙雕脑型指标 —— 题库与脑型设定 */
+
+window.SBTI_TYPES = {
+  calculator: {
+    id: 'calculator',
+    no: '01',
+    hidden: false,
+    code: 'RFC',
+    name: '人形计算器',
+    en: 'THE CALCULATOR',
+    emoji: '🧮',
+    accent: '#7cc8ff',
+    soft: '#dff4ff',
+    tagline: '“先别急，我算一下。”',
+    intro: '你的脑子像一台随时开着的计算器：别人还在凭感觉，你已经把成本、概率和退路都按了一遍。你不是没有情绪，只是情绪来之前，先弹出了一个表格。',
+    strengths: ['算账、比价、找漏洞很快', '做事前会先估一遍成本', '能把混乱的事列成清单'],
+    blindSpots: ['容易把吃顿饭安排成项目复盘', '听到“大概”“应该”会想追问数据'],
+    role: '群里负责 AA、砍价和给冲动消费泼冷水的人。',
+    bestMatch: 'slackerStrategist',
+    bestReason: '一个负责算清楚，一个负责找出最省事的走法。',
+    friction: 'happyCenterpiece',
+    frictionReason: '你还在做预算，对方已经拉着大家出发了。',
+    shareLine: '脑子自带 Excel，连摸鱼都要算投入产出比。'
+  },
+  microscope: {
+    id: 'microscope',
+    no: '02',
+    hidden: false,
+    code: 'RDC',
+    name: '细节显微镜',
+    en: 'THE MICROSCOPE',
+    emoji: '🔬',
+    accent: '#93e36b',
+    soft: '#e5fad7',
+    tagline: '“你这句话里有两个错别字。”',
+    intro: '别人看热闹，你看标点符号。你擅长在细节里抓到别人漏掉的那根线头，然后一路拽出整件毛衣。靠谱是真靠谱，就是有时候大家只想哈哈一下。',
+    strengths: ['查错、复盘、记细节', '对不上逻辑的地方一眼就看见', '交给你的事通常会做得很扎实'],
+    blindSpots: ['容易在别人兴头上突然开始纠错', '有时盯着一个小点，忘了抬头看路'],
+    role: '群里的截图考古学家、打脸担当和“你上次不是这么说的”提醒器。',
+    bestMatch: 'ideaEngine',
+    bestReason: '一个负责天马行空，一个负责把线头真正接上。',
+    friction: 'slackerStrategist',
+    frictionReason: '你觉得步骤省不得，对方觉得能跑就行。',
+    shareLine: '别人看热闹，你连热闹里的标点符号都要检查一遍。'
+  },
+  mouthKing: {
+    id: 'mouthKing',
+    no: '03',
+    hidden: false,
+    code: 'RFV',
+    name: '嘴强王者',
+    en: 'THE MOUTH KING',
+    emoji: '🎤',
+    accent: '#ffa36c',
+    soft: '#ffe9d9',
+    tagline: '“理论上我全懂，实操再说。”',
+    intro: '你的嘴通常比脑子先到终点，但神奇的是，经常还真能圆回来。你擅长接梗、抬杠和把歪理讲出一点道理，是群聊里最不可能让话掉地上的人之一。',
+    strengths: ['反应快，接梗和辩论都在线', '能把复杂观点讲得很有气势', '气氛僵住时敢第一个开口'],
+    blindSpots: ['有时为了赢而赢，忘了最初在争什么', '嘴已经到终点，手还在起点'],
+    role: '群里最能抬杠、最爱说“我不这么认为”的人。',
+    bestMatch: 'happyCenterpiece',
+    bestReason: '一个负责输出观点，一个负责把场子炒热。',
+    friction: 'microscope',
+    frictionReason: '你负责起飞，对方负责拿放大镜检查你的轮子。',
+    shareLine: '理论满级，实操看心情，嘴上从不认输。'
+  },
+  slackerStrategist: {
+    id: 'slackerStrategist',
+    no: '04',
+    hidden: false,
+    code: 'RDV',
+    name: '摸鱼军师',
+    en: 'THE SLACKER STRATEGIST',
+    emoji: '🐟',
+    accent: '#ffd65c',
+    soft: '#fff5cc',
+    tagline: '“这事有更省事的办法。”',
+    intro: '你表面上在发呆，脑子里其实在跑优化算法：怎样少走两步、少开一个会、少写一行废话。你不是懒，你只是拒绝把力气浪费在没必要的地方。',
+    strengths: ['很会找捷径和省力方案', '能从一堆麻烦里抓出关键步骤', '对“重复劳动”有天然警觉'],
+    blindSpots: ['正事常常拖到最后一刻', '愿意花一下午研究怎么五分钟干完'],
+    role: '群里最会教别人高效摸鱼、用最小代价办成事的人。',
+    bestMatch: 'calculator',
+    bestReason: '一个能把捷径算明白，一个真的敢把捷径走通。',
+    friction: 'microscope',
+    frictionReason: '你想的是怎么省步骤，对方想的是每个步骤凭什么省。',
+    shareLine: '表面在发呆，其实在计算怎么用最少力气把事办了。'
+  },
+  intuitionSniper: {
+    id: 'intuitionSniper',
+    no: '05',
+    hidden: false,
+    code: 'IFC',
+    name: '直觉狙击手',
+    en: 'THE INTUITION SNIPER',
+    emoji: '🎯',
+    accent: '#ff8fae',
+    soft: '#ffe1e9',
+    tagline: '“我不知道为什么，但我感觉就是这样。”',
+    intro: '你经常在没有完整证据的时候，先一步闻到答案的味道。别人还在列条件，你已经选中了最顺眼的那个选项，而且命中率还挺气人。',
+    strengths: ['抓重点快，第一感觉常常很准', '看人、猜题、临场判断有天赋', '不被一堆无关信息牵着走'],
+    blindSpots: ['理由总是比结论晚到', '偶尔会把这次运气好当成稳定实力'],
+    role: '群里押题、抽卡、猜瓜和“我早说了吧”的吉祥物。',
+    bestMatch: 'nightPhilosopher',
+    bestReason: '你负责一秒给出答案，对方负责慢慢解释为什么。',
+    friction: 'calculator',
+    frictionReason: '你报出答案，对方偏要你出示三步计算过程。',
+    shareLine: '没有推理过程，只有一句“我感觉”，偏偏还挺准。'
+  },
+  happyCenterpiece: {
+    id: 'happyCenterpiece',
+    no: '06',
+    hidden: false,
+    code: 'IFV',
+    name: '快乐显眼包',
+    en: 'THE HAPPY CENTERPIECE',
+    emoji: '🪩',
+    accent: '#ff9bdb',
+    soft: '#ffe2f5',
+    tagline: '“别管对不对，先热闹起来。”',
+    intro: '你的脑回路像一台随时准备放烟花的机器：正经问题能接出烂梗，尴尬场面能拐成段子。你未必记得住每条规则，但一定知道怎样让场子活过来。',
+    strengths: ['救场、搞气氛、把尴尬变段子', '临场反应快，点子不冷场', '很会把普通日子过成有记忆点的一天'],
+    blindSpots: ['别人认真时，你脑子里突然冒出一个烂梗', '计划常常停在“去哪儿都行”'],
+    role: '群聊气氛组组长，投票选群主时票数莫名其妙最高的人。',
+    bestMatch: 'mouthKing',
+    bestReason: '一个敢抛梗，一个敢接话，群聊不会冷场。',
+    friction: 'slackerStrategist',
+    frictionReason: '你想的是“走啊出去嗨”，对方想的是“在家躺着不香吗”。',
+    shareLine: '脑子里的烟花比群聊消息还密集，尴尬全都绕着你走。'
+  },
+  ideaEngine: {
+    id: 'ideaEngine',
+    no: '07',
+    hidden: false,
+    code: 'IDV',
+    name: '脑洞永动机',
+    en: 'THE IDEA ENGINE',
+    emoji: '🌀',
+    accent: '#b69cff',
+    soft: '#ece4ff',
+    tagline: '“我有个大胆的想法。”',
+    intro: '你的大脑像一间没有关门的创意仓库，什么都想往里放：新点子、怪问题、半夜突然坐起来的“如果……会怎样”。点子像爆米花一样往外蹦，至于落地，那是下一步的事。',
+    strengths: ['脑洞大，总能给出别人没想到的角度', '起标题、想玩法、整新活很在行', '对新鲜事物保持天然兴奋'],
+    blindSpots: ['想法很多，执行到第二步开始开新坑', '有时同时开着十几个脑内标签页'],
+    role: '团建方案的发动机，负责提出“要不我们……”的无限可能。',
+    bestMatch: 'microscope',
+    bestReason: '你负责把天马行空说出来，对方负责把它变成能用的东西。',
+    friction: 'calculator',
+    frictionReason: '你在畅想宇宙，对方问你预算多少、几点结束。',
+    shareLine: '脑内同时开着十几个标签页，每个都在播放不同的奇思妙想。'
+  },
+  nightPhilosopher: {
+    id: 'nightPhilosopher',
+    no: '08',
+    hidden: false,
+    code: 'IDC',
+    name: '深夜哲学家',
+    en: 'THE NIGHT PHILOSOPHER',
+    emoji: '🌙',
+    accent: '#8da6ff',
+    soft: '#e1e8ff',
+    tagline: '“你有没有想过，人为什么要上班？”',
+    intro: '你的脑子白天看起来在正常运行，到了晚上就开始自动播放人生纪录片。你习惯把事情往深处想，也容易接住别人没说出口的情绪，只是偶尔会想得比问题本身还远。',
+    strengths: ['想得深，擅长总结和复盘', '共情力强，能听懂弦外之音', '能看到事情背后的原因和意义'],
+    blindSpots: ['一个小问题能脑补出三集纪录片', '凌晨想通的事，第二天早上又推翻'],
+    role: '群里凌晨发长语音、偶尔丢出一句金句让大家沉默的人。',
+    bestMatch: 'intuitionSniper',
+    bestReason: '你负责把问题想深，对方负责一秒告诉你别想了先选。',
+    friction: 'mouthKing',
+    frictionReason: '你刚酝酿好一段深度发言，对方一句烂梗就把气氛带走了。',
+    shareLine: '白天情绪稳定，凌晨三点在思考人类为什么要上班。'
+  },
+  sophist: {
+    id: 'sophist',
+    no: 'H1',
+    hidden: true,
+    code: '???',
+    name: '逻辑鬼才',
+    en: 'THE SOPHIST',
+    emoji: '🦊',
+    accent: '#ff845f',
+    soft: '#ffe0d6',
+    tagline: '“歪理？只要说得圆，那就是道理。”',
+    intro: '你拥有一种危险又迷人的能力：能用严密的框架证明一个离谱的结论，还让对面一时间找不到从哪儿反驳。你不是不知道常识，只是觉得辩论赢下来比常识更有意思。',
+    strengths: ['临场辩论、找角度、把歪理说圆', '很难被带节奏，擅长反问', '能把一个观点拆出三层来说'],
+    blindSpots: ['有时为了赢而忽略常识', '容易把聪明用在抬杠上，忘了解决问题'],
+    role: '群里的首席辩护律师，朋友吵架时负责同时给双方都找出三条无罪理由。',
+    bestMatch: 'microscope',
+    bestReason: '你负责搭一个漂亮的理论，对方负责检查地基是不是空的。',
+    friction: 'intuitionSniper',
+    frictionReason: '你摆了一桌论证，对方只说一句“感觉不对”，然后他还对了。',
+    shareLine: '歪理一套接一套，最气人的是居然还真能自圆其说。'
+  },
+  toiletThinker: {
+    id: 'toiletThinker',
+    no: 'H2',
+    hidden: true,
+    code: '???',
+    name: '厕所里的沉思者',
+    en: 'THE TOILET THINKER',
+    emoji: '🚽',
+    accent: '#7adfd1',
+    soft: '#ddf8f3',
+    tagline: '“平时不吭声，一进厕所突然想通人生。”',
+    intro: '你在群里像失踪人口，一进厕所却突然变成哲学系博导。独处和安静是你的思考开关：洗澡、上厕所、关灯以后，白天卡了半天的问题可能突然通了。',
+    strengths: ['独处时脑子转得飞快', '擅长复盘、憋大招、突然顿悟', '不鸣则已，一开口往往有点东西'],
+    blindSpots: ['群里 @ 你半天不回，其实在思考宇宙', '思考时间一长，腿容易发麻'],
+    role: '平时潜水，回归时往往带着一个离谱但有点道理的结论。',
+    bestMatch: 'happyCenterpiece',
+    bestReason: '你负责在厕所里想通人生，对方负责把你从厕所里叫出来。',
+    friction: 'mouthKing',
+    frictionReason: '你刚想到一句关键的话，对方已经用十个段子把楼盖歪了。',
+    shareLine: '群里半天不回消息，其实正在马桶上思考宇宙的终极答案。'
+  }
+};
+
+window.SBTI_QUESTIONS = [
+  {
+    id: 'num-double',
+    kind: 'quiz',
+    cat: 'number',
+    weight: 1,
+    prompt: '找规律，问号处应该填什么？',
+    display: '2  ·  4  ·  8  ·  16  ·  ?',
+    options: ['24', '30', '32', '36'],
+    answer: 2,
+    explain: '每次都翻倍：16 × 2 = 32。'
+  },
+  {
+    id: 'verb-map',
+    kind: 'quiz',
+    cat: 'verbal',
+    weight: 1,
+    prompt: '“书”用来“阅读”，那么“地图”最对应什么？',
+    options: ['旅行', '导航', '城市', '风景'],
+    answer: 1,
+    explain: '书是阅读的工具，地图是导航的工具。'
+  },
+  {
+    id: 'style-group-plan',
+    kind: 'style',
+    cat: 'style',
+    prompt: '群里有人发了一个明显很离谱的方案，你的第一反应是？',
+    options: [
+      { text: '先算一下它到底有多离谱。', v: [1, 1, 1] },
+      { text: '直觉告诉我：有坑。但坑在哪还得想想。', v: [-1, -1, 1], toilet: 1 },
+      { text: '先接一句梗，不能让气氛掉地上。', v: [-1, 1, -1] },
+      { text: '已经开始想，怎么用三段话把它论证成可行。', v: [1, 1, -1], sophist: 2 }
+    ]
+  },
+  {
+    id: 'logic-cats',
+    kind: 'quiz',
+    cat: 'logic',
+    weight: 1,
+    prompt: '所有猫都怕水。小明怕水。下面哪项一定成立？',
+    options: ['小明是猫', '所有怕水的都是猫', '小明可能是猫，也可能不是', '小明不喜欢洗澡'],
+    answer: 2,
+    explain: '“猫 → 怕水”不能反推“怕水 → 猫”，小明也可能只是怕水的人。'
+  },
+  {
+    id: 'pattern-look',
+    kind: 'quiz',
+    cat: 'pattern',
+    weight: 2,
+    prompt: '这串数字在“描述前一项”，下一个是？',
+    display: '1  ·  11  ·  21  ·  1211  ·  111221  ·  ?',
+    options: ['312211', '122111', '211213', '312212'],
+    answer: 0,
+    explain: '后一项在“读”前一项：1 个 1、2 个 1、1 个 2、1 个 1……所以下一项是 3 个 1、2 个 2、1 个 1，即 312211。'
+  },
+  {
+    id: 'style-riddle',
+    kind: 'style',
+    cat: 'style',
+    prompt: '朋友抛来一道脑筋急转弯，你通常怎么答？',
+    options: [
+      { text: '条件反射先抢答，错了再现场圆。', v: [1, 1, -1], sophist: 1 },
+      { text: '在脑子里列条件，推一遍再说。', v: [1, -1, 1] },
+      { text: '先看有没有文字陷阱，出题人肯定在阴我。', v: [1, -1, -1], sophist: 1 },
+      { text: '凭感觉报一个最顺眼的，往往还真对。', v: [-1, 1, 1] }
+    ]
+  },
+  {
+    id: 'num-series',
+    kind: 'quiz',
+    cat: 'number',
+    weight: 2,
+    prompt: '下一项是什么？',
+    display: '2  ·  6  ·  12  ·  20  ·  30  ·  ?',
+    options: ['36', '40', '42', '44'],
+    answer: 2,
+    explain: '相邻差依次是 4、6、8、10，下一个差是 12：30 + 12 = 42。'
+  },
+  {
+    id: 'verb-snake',
+    kind: 'quiz',
+    cat: 'verbal',
+    weight: 1,
+    prompt: '“画蛇添足”最适合用来形容哪种操作？',
+    options: ['给旧代码补了一段注释', '需求做完后，又加了个没人要的功能', '修好一个 bug，顺便删了三行废代码', '给蛇画了四只脚'],
+    answer: 1,
+    explain: '原意是做多余的事；第二个选项是典型的需求做完了还要硬加戏。'
+  },
+  {
+    id: 'logic-rabbits',
+    kind: 'quiz',
+    cat: 'logic',
+    weight: 2,
+    prompt: '笼子里有鸡和兔，共 8 个头、22 只脚。兔有几只？',
+    options: ['2 只', '3 只', '4 只', '5 只'],
+    answer: 1,
+    explain: '假设全是鸡，有 16 只脚；多出的 6 只脚来自兔子，每只兔多 2 只脚，所以兔有 6 ÷ 2 = 3 只。'
+  },
+  {
+    id: 'style-friday',
+    kind: 'style',
+    cat: 'style',
+    prompt: '周五晚上突然多出一整晚自由时间，你会？',
+    options: [
+      { text: '把收藏夹里的教程清一清，顺便做个计划表。', v: [1, 1, 1] },
+      { text: '打开一个脑洞话题，不知不觉研究到凌晨。', v: [-1, -1, -1] },
+      { text: '先躺平，但脑子自动开始复盘最近发生的事。', v: [-1, -1, 1], toilet: 1 },
+      { text: '立刻约人出门，去哪儿可以路上再想。', v: [-1, 1, -1] }
+    ]
+  },
+  {
+    id: 'pattern-letters',
+    kind: 'quiz',
+    cat: 'pattern',
+    weight: 1,
+    prompt: '字母也有自己的节奏，问号处是？',
+    display: 'A  ·  D  ·  G  ·  J  ·  ?',
+    options: ['K', 'L', 'M', 'N'],
+    answer: 2,
+    explain: '每次向后跳 3 个字母：A → D → G → J → M。'
+  },
+  {
+    id: 'num-bacteria',
+    kind: 'quiz',
+    cat: 'number',
+    weight: 2,
+    prompt: '一种细菌每分钟分裂一次，1 小时装满瓶子。一开始放 2 个，多久装满？',
+    options: ['30 分钟', '45 分钟', '59 分钟', '61 分钟'],
+    answer: 2,
+    explain: '1 个细菌装满需要 60 分钟；一开始放 2 个，相当于省掉第一次分裂，少用 1 分钟，所以是 59 分钟。'
+  },
+  {
+    id: 'style-stuck',
+    kind: 'style',
+    cat: 'style',
+    prompt: '做一道很难的题卡了五分钟，你会？',
+    options: [
+      { text: '换个思路，先试一个看起来最可能的答案。', v: [-1, 1, 1] },
+      { text: '把已知条件重新抄一遍，逐条硬推。', v: [1, -1, 1] },
+      { text: '先放着，去上个厕所或者洗个澡，回来可能就通了。', v: [-1, -1, -1], toilet: 3 },
+      { text: '开始给题目挑毛病：这题出得就不严谨。', v: [1, 1, -1], sophist: 2 }
+    ]
+  },
+  {
+    id: 'verb-pen',
+    kind: 'quiz',
+    cat: 'verbal',
+    weight: 1,
+    prompt: '钢笔 : 写字 :: 筷子 : ？',
+    options: ['木头', '碗', '夹菜', '吃饭'],
+    answer: 2,
+    explain: '钢笔是写字的工具，筷子是夹菜的工具；“吃饭”范围太大，“碗”是配套餐具。'
+  },
+  {
+    id: 'logic-truth',
+    kind: 'quiz',
+    cat: 'logic',
+    weight: 3,
+    prompt: '甲说：“乙在说谎。”乙说：“丙在说谎。”丙说：“甲和乙都在说谎。”谁说真话？',
+    options: ['甲', '乙', '丙', '三个人都说真话'],
+    answer: 1,
+    explain: '乙说真话：乙指责丙说谎，所以丙说假话；丙说“甲和乙都撒谎”，只要甲或乙有一个说真话，这句话就是假。此时甲说“乙撒谎”为假，完全自洽。'
+  },
+  {
+    id: 'pattern-pie',
+    kind: 'quiz',
+    cat: 'pattern',
+    weight: 3,
+    prompt: '一张圆饼，只允许沿直线切、不叠放，4 刀最多切成几块？',
+    options: ['8 块', '10 块', '11 块', '16 块'],
+    answer: 2,
+    explain: '第 n 刀最多增加 n 块：1 + 1 + 2 + 3 + 4 = 11 块。关键是每一刀都和之前的刀相交，而且交點不重合。'.replace('點', '点')
+  },
+  {
+    id: 'style-meeting',
+    kind: 'style',
+    cat: 'style',
+    prompt: '把你扔进一个没有手机的会议室，两小时后你会？',
+    options: [
+      { text: '观察每个人，猜他们心里正在打什么算盘。', v: [-1, 1, 1] },
+      { text: '在纸上画满关系图，把问题拆成小块。', v: [1, -1, 1] },
+      { text: '已经和旁边的人聊熟了，还顺手攒了个局。', v: [-1, 1, -1] },
+      { text: '想好三个反驳观点，等有人一开口就用。', v: [1, 1, -1], sophist: 2 }
+    ]
+  },
+  {
+    id: 'logic-stairs',
+    kind: 'quiz',
+    cat: 'logic',
+    weight: 2,
+    prompt: '小明从 1 楼走到 3 楼用 6 分钟，同样速度从 1 楼走到 6 楼要多久？',
+    options: ['12 分钟', '15 分钟', '18 分钟', '30 分钟'],
+    answer: 1,
+    explain: '1 楼到 3 楼只爬了 2 层，每层 3 分钟；1 楼到 6 楼要爬 5 层，5 × 3 = 15 分钟。'
+  },
+  {
+    id: 'style-water',
+    kind: 'style',
+    cat: 'style',
+    prompt: '看到一条“专家说每天要喝八杯水”的新闻，你更可能？',
+    options: [
+      { text: '先看样本多大、是谁出钱研究的。', v: [1, -1, 1] },
+      { text: '渴了就喝，不渴不喝，身体比专家懂。', v: [-1, 1, 1] },
+      { text: '顺手查查反向观点，看看有没有乐子。', v: [1, -1, -1], sophist: 1 },
+      { text: '已经想到一个离谱但好笑的段子，准备发群里。', v: [-1, 1, -1] }
+    ]
+  },
+  {
+    id: 'style-summary',
+    kind: 'style',
+    cat: 'style',
+    prompt: '现在让你用一句话总结自己的脑子，你选哪句？',
+    options: [
+      { text: '基本靠算，偶尔靠蒙。', v: [1, 1, 1] },
+      { text: '平时静音，关键时刻弹幕刷屏。', v: [-1, -1, -1], toilet: 2 },
+      { text: '表面情绪稳定，脑内已经演完三季。', v: [-1, -1, 1], toilet: 1 },
+      { text: '嘴比脑子快，但通常能圆回来。', v: [1, 1, -1], sophist: 2 }
+    ]
+  }
+];
+
+window.SBTI_META = {
+  title: 'SBTI · 大脑使用说明书',
+  version: '1.0',
+  baseScore: 70,
+  accuracyPoints: 75,
+  maxSpeedBonus: 5,
+  categories: {
+    logic: '逻辑推理',
+    number: '数字敏感',
+    verbal: '语言理解',
+    pattern: '模式识别',
+    imagination: '脑洞指数'
+  }
+};
